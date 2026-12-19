@@ -1,7 +1,7 @@
 # Thoughts to Build With
 
-**A daily thinking companion by REWORDED.**  
-Powered by **The Architecture of Becoming**.
+**A daily thinking companion by Ayomide Adeleke.**  
+Created independently and connected to the wider work of **REWORDED**.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ The aim is not to deliver a daily motivational quote. It is to offer a useful pe
 - One short thought displayed each day.
 - A tap opens the app to the thought and its context.
 - A shared, centrally managed library of thoughts, prepared and scheduled ahead.
-- A quiet, editorial visual identity consistent with REWORDED.
+- A quiet, editorial visual identity consistent with the product's thoughtful, clear voice.
 
 ## Content principles
 
@@ -37,10 +37,11 @@ The aim is not to deliver a daily motivational quote. It is to offer a useful pe
 
 The app should share as much application code as practical across iOS and Android while using each platform's native widget technology (Apple WidgetKit and Android App Widgets). Widget refresh timing is ultimately controlled by the operating system, so the product should not promise an exact refresh minute.
 
-The implementation framework and content-delivery approach will be selected after confirming the development workflow and widget requirements. The existing REWORDED website is a separate project and must not be modified by this repository.
+The implementation framework and content-delivery approach will be selected before the app is scaffolded. The existing REWORDED website is a separate project and must not be modified by this repository.
 
-## Brand
+## Product and intellectual property
 
 - Product: **Thoughts to Build With**
-- Brand: **REWORDED**
-- Underlying intellectual property: **The Architecture of Becoming**
+- Creator: **Ayomide Adeleke**
+- Wider brand: **REWORDED**
+- Underlying philosophy: **The Architecture of Becoming**
