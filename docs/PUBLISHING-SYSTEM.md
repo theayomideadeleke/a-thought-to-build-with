@@ -1,69 +1,58 @@
 # Publishing System and Content Model
 
-## Recommended MVP approach
+## Current implementation
 
-Use Supabase as the hosted content store for the first version, with a small private web dashboard for the creator. Supabase provides a managed PostgreSQL database and authentication, so we do not need to operate our own server for the MVP.
+Supabase is the content store for the MVP. The Supabase project has been created and the initial database table and access controls have been applied.
 
-This is a proposed implementation choice, not a live Supabase project. No account, database, credentials, or deployment has been created yet.
+The current table is `public.thoughts`:
+
+| Field | Type / rule | Purpose |
+| --- | --- | --- |
+| id | UUID primary key | Unique thought identifier |
+| thought | text, required | The thought shown to readers |
+| publish_date | date, unique, required | Calendar date the thought is intended for |
+| status | text, default `draft`; allowed values `draft`, `published` | Publication state |
+| created_at | timestamptz | Creation timestamp |
+| updated_at | timestamptz | Last-edit timestamp |
+
+The current database does not yet contain category, source, or editorial-context columns. Those can be added later if the publishing workflow genuinely needs them.
 
 ## Publishing workflow
 
-1. The creator signs in to the private dashboard.
-2. The creator writes a thought and optionally assigns a category.
-3. The creator chooses a publication date and saves it as a draft or schedules it.
-4. The app requests the thought scheduled for the current date.
-5. The app and native widgets display the same published thought.
-6. The app caches the latest thought so it can still be displayed when the phone is temporarily offline.
+1. The creator signs in to a private publishing interface.
+2. The creator writes a thought and chooses its publication date.
+3. The thought is saved as a draft or marked published.
+4. The mobile app retrieves the thought for the current date.
+5. The app stores the latest successful response locally and sends the same thought to the native widget.
+6. If the phone is temporarily offline, the last successfully retrieved thought remains available.
 
-Only authenticated creator accounts can create, edit, schedule, or unpublish content. App readers can only retrieve published thoughts.
+A unique constraint on `publish_date` prevents two thoughts being assigned to the same calendar date.
 
-## Thought record
+## Access and security
 
-| Field | Purpose |
-| --- | --- |
-| id | Unique identifier |
-| text | The thought shown to readers |
-| publish_date | Calendar date the thought is intended for |
-| status | draft, scheduled, published, or archived |
-| category | Optional theme or subject |
-| context | Optional private editorial note; not shown on the widget |
-| source | Optional Scripture reference or other source |
-| created_at | Creation timestamp |
-| updated_at | Last-edit timestamp |
+- Row-level security is enabled on `public.thoughts`.
+- Anonymous and authenticated readers have SELECT grants, but the public read policy only exposes rows with `status = 'published'`.
+- The authenticated management policy restricts writes to the designated creator Auth user.
+- Authenticated users have database insert, update, and delete grants, but row-level security remains the row-level gate.
+- The mobile app must use only the Supabase publishable key.
+- Never place a Supabase secret key or service-role key in the mobile app, browser code, or GitHub repository.
 
-Use a unique constraint on publish_date for the MVP so two thoughts cannot accidentally be scheduled for the same day. If a day has no published thought, the app should show the most recent available thought with a clear date rather than a blank widget.
+## Product timezone and date handling
 
-## Publication rules
-
-- A scheduled thought becomes eligible for display on its publish_date.
-- Drafts are never visible to readers.
-- Editing a scheduled thought updates the content that will be delivered on its scheduled date.
-- A published thought should not silently change after delivery without the creator intentionally editing it.
-- Store dates as calendar dates in the agreed product timezone. Initial product timezone: Africa/Lagos.
-- Keep widget payloads small: thought text, display date, and stable thought ID.
-
-## Security
-
-- Enable row-level security.
-- Public app access is read-only and limited to published/current content.
-- Dashboard writes require authenticated creator access.
-- Never place a Supabase service-role key in the mobile app or browser dashboard.
-- Use a publish-safe API/view or narrowly scoped database policies for reader access.
+The intended publishing timezone is `Africa/Lagos`. The app must calculate the current calendar date in that timezone when requesting the daily thought. The database stores `publish_date` as a date, not as a timestamp.
 
 ## Widget delivery and refresh
 
-Native widgets are not continuously running apps. They read cached/shared data and are refreshed according to iOS and Android scheduling policies. The app should fetch the current thought, update its local/shared widget cache, and request a widget timeline/update. The operating system decides when the widget is redrawn.
+The app fetches the current published thought when it opens or resumes, caches the response, and updates the native widget. iOS and Android decide when widgets are redrawn. A daily update is the target, not a promise of an exact refresh minute.
 
-The first version should:
-- Fetch today's thought when the app opens or resumes.
-- Cache the current thought locally.
-- Update the native widget after a successful fetch.
-- Provide a background refresh opportunity where supported, without promising an exact refresh time.
-- Keep the previous valid thought visible if a refresh fails.
+The widget should keep the previous valid thought visible if a fetch fails. The widget payload should remain small: thought text, display date, and stable thought ID.
 
-## Still to confirm before implementation
+## Still to build
 
-- Final app framework and native widget integration strategy.
-- Supabase project creation and secure environment configuration.
-- Whether archive is included in the first public release or added after the daily experience works.
-- Final visual specifications and supported widget sizes for iOS and Android.
+- Expo + React Native application shell.
+- Supabase read client configured through environment variables.
+- Today's thought screen.
+- Native iOS and Android widget layouts and app-to-widget updates.
+- Widget tap-through to the app.
+- Private creator publishing interface.
+- Basic archive, if it can be added without distracting from the daily experience.
