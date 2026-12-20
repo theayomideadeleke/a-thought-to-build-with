@@ -4,7 +4,7 @@
 
 **Status:** Selected for the MVP foundation.
 
-As of December 2026, Expo SDK 58 provides the `expo-widgets` library for native iOS and Android home-screen widgets. The widget layouts are authored in TypeScript using Expo UI primitives, with iOS rendering through SwiftUI and Android through Jetpack Compose.
+As of December 2026, Expo SDK 59 provides the `expo-widgets` library for native iOS and Android home-screen widgets. The widget layouts are authored in TypeScript using Expo UI primitives, with iOS rendering through SwiftUI and Android through Jetpack Compose.
 
 This allows the app screen and much of the product logic to share one React Native / TypeScript codebase while still using each platform's native widget system.
 
@@ -34,4 +34,4 @@ The mobile app reads only published rows from `public.thoughts`. Supabase URL an
 ### References
 
 - [Expo Widgets documentation](https://docs.expo.dev/versions/latest/sdk/widgets/)
-- [Expo SDK 58 release notes](https://expo.dev/changelog/sdk-58)
+- [Expo SDK 59 release notes](https://expo.dev/changelog/sdk-59)
