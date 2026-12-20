@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Thoughts to Build With",
+    "slug": "thoughts-to-build-with",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "thoughtstobuildwith",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.reworded.thoughtstobuildwith"
+    },
+    "android": {
+      "package": "com.reworded.thoughtstobuildwith"
+    },
+    "plugins": [
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "ThoughtWidget",
+              "displayName": "Thoughts to Build With",
+              "description": "One considered thought for your day.",
+              "ios": {
+                "supportedFamilies": ["systemSmall", "systemMedium", "systemLarge"],
+                "initialLayout": "src/widgets/ThoughtWidget.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "initialLayout": "src/widgets/ThoughtWidget.android.tsx"
+              }
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}
