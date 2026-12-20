@@ -6,8 +6,8 @@ import {
   StyleSheet,
   Text,
   View,
+  StatusBar,
 } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import ThoughtWidget from './src/widgets/ThoughtWidget';
@@ -64,7 +64,7 @@ export default function App() {
 
   return (
     <View style={styles.screen}>
-      <StatusBar style="dark" />
+      <StatusBar barStyle="dark-content" backgroundColor="#F6F2EA" />
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.eyebrow}>A DAILY THINKING COMPANION</Text>
         <Text style={styles.heading}>Thoughts to Build With</Text>
